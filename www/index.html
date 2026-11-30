@@ -97,6 +97,15 @@
       </button>
     </div>
     <div class="tiles" id="tiles"></div>
+    <form class="smartbar" id="smartForm" autocomplete="off">
+      <span class="sb-ico" aria-hidden="true">✨</span>
+      <input id="smartInput" type="text" enterkeyhint="send" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Escreva ou dite: “mercado 230 ontem no débito”, “recebi 1500 salário”, “tênis 600 em 3x”"
+             aria-label="Lançar escrevendo uma frase" aria-describedby="smartPreview">
+      <button type="button" class="sb-mic" id="smartMic" aria-label="Falar o lançamento" title="Falar" hidden>🎤</button>
+      <button type="submit" class="btn primary sb-go">Lançar</button>
+      <div class="sb-preview" id="smartPreview" aria-live="polite" hidden></div>
+    </form>
   </section>
 
   <main class="main">
@@ -172,6 +181,11 @@
       </div>
     </section>
 
+    <!-- Aba Assistente -->
+    <section class="view view-assistant" id="view-assistant" hidden>
+      <div class="as-wrap" id="assistant"></div>
+    </section>
+
     <!-- Aba Categorias -->
     <section class="view view-categories" id="view-categories" hidden>
       <section class="panel cat-wrap">
@@ -181,11 +195,12 @@
         </div>
         <div class="matrix-wrap">
           <table class="sheet edit cats">
-            <colgroup><col class="c-rn"><col><col class="c-budget"><col class="c-spent"><col class="c-status"><col class="c-count"><col class="c-act"></colgroup>
+            <colgroup><col class="c-rn"><col><col class="c-kind"><col class="c-budget"><col class="c-spent"><col class="c-status"><col class="c-count"><col class="c-act"></colgroup>
             <thead>
               <tr>
                 <th class="corner">#</th>
                 <th>Categoria</th>
+                <th title="Essencial (necessidades), estilo de vida (desejos), reserva e metas ou receita">Tipo</th>
                 <th class="num">Orçamento mensal (R$)</th>
                 <th class="num" id="catMonthHead">Gasto no mês</th>
                 <th>Situação</th>
@@ -284,6 +299,11 @@
       <button type="submit" class="btn primary" id="qaSave">Adicionar gasto</button>
     </div>
   </form>
+</dialog>
+
+<!-- Metas: criar, editar, guardar e retirar -->
+<dialog class="qa goal-dlg" id="goalDlg" aria-label="Meta">
+  <form id="goalForm" novalidate></form>
 </dialog>
 
 <!-- Central de avisos -->

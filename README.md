@@ -77,6 +77,84 @@ npm install
 npm run marca
 ```
 
+## Inteligência: o tabgasto ajudando você
+
+Tudo é calculado **no próprio aparelho**, a partir dos seus lançamentos. Nada é enviado para fora.
+
+### ✨ Barra inteligente: lance escrevendo ou falando
+
+Na barra abaixo dos indicadores, escreva do seu jeito e aperte Enter (ou **Lançar**):
+
+| Você escreve | O tabgasto entende |
+|---|---|
+| `mercado 230 ontem no débito` | Gasto de R$ 230 · Mercado · Débito · ontem |
+| `recebi 1500 salário` | Receita de R$ 1.500 · Salário · hoje |
+| `tênis 600 em 3x` | Gasto parcelado: 3x de R$ 200 · Compras |
+| `uber 27,50` | Gasto · Transporte |
+| `conta de luz 180 vence dia 10` | Conta a pagar no próximo dia 10 · Contas da casa |
+| `2 pizzas 80 sábado pix` | Gasto de R$ 80 · Alimentação · Pix · último sábado |
+
+Uma prévia mostra o que vai ser lançado antes de você confirmar. Depois de lançar, dá para **Desfazer**.
+
+- **Datas:** hoje, ontem, anteontem, amanhã, dia da semana, "dia 10" ou "05/11".
+- **Pagamento:** pix, débito, crédito/cartão, dinheiro, boleto, transferência.
+- **Parcelas:** "em 10x" ou "10 vezes".
+- **No iPhone:** toque no microfone do teclado e **dite** o lançamento.
+
+### Categorias automáticas
+
+Ao escrever a descrição, a categoria é escolhida sozinha. Vale para a barra, o painel de lançamento, a planilha, a colagem e a importação de extratos.
+
+- **Primeiro:** pelo seu histórico (o que você já lançou antes).
+- **Depois:** por nomes conhecidos (Uber, 99, iFood, Netflix, Spotify, Drogasil, Smart Fit, Mercado Livre, Shopee, Sabesp, Enel…).
+
+No painel de lançamento, a categoria sugerida aparece com ✨ e pode ser trocada.
+
+### Aba ✨ Assistente
+
+- **Nota de saúde financeira (0 a 100)** do mês, considerando:
+  - quanto sobra da renda (meta: 20% ou mais);
+  - gastos essenciais (até 50%) e de estilo de vida (até 30%);
+  - orçamentos respeitados;
+  - contas em dia.
+- **Como melhorar:** dicas com os seus números. Por exemplo: "Faltam R$ 581 para sobrar 20% da renda. Onde dá para começar: Alimentação (R$ 703)…".
+- **Para onde foi a sua renda:** a regra 50/30/20 em uma barra.
+- **Descobertas:**
+  - categorias que subiram ou caíram em relação à sua média (comparando o mesmo período do mês);
+  - contas e assinaturas que se repetem todo mês;
+  - gastos fora do padrão;
+  - "gastinhos" de até R$ 30 que somam muito;
+  - o dia da semana em que você mais gasta.
+- **Orçamento sugerido:** a média dos seus últimos meses, com o desafio opcional de 10% a menos em estilo de vida. Um botão aplica tudo.
+
+Use ‹ › no topo da aba para analisar outros meses.
+
+### Metas
+
+Crie metas como **Reserva de emergência**, Viagem, Carro ou Casa, com valor e prazo.
+
+- O tabgasto calcula **quanto guardar por mês**.
+- Na reserva de emergência, ele sugere um valor de 6 meses dos seus gastos essenciais.
+- **+ Guardar** lança uma saída na categoria "Reserva e metas": o dinheiro sai do mês e entra na meta. **Retirar** faz o caminho inverso.
+- Guardar dinheiro **conta como sobra** na nota, e não como gasto.
+
+### Tipo de categoria
+
+Em **Categorias**, cada categoria tem um tipo:
+
+- **Essencial:** moradia, contas, mercado, saúde, transporte, educação;
+- **Estilo de vida:** delivery, lazer, compras, assinaturas;
+- **Reserva e metas**;
+- **Receita**.
+
+O Assistente usa esse tipo na regra 50/30/20. Ajuste como fizer sentido para você.
+
+### Resumo semanal
+
+Com as notificações ativadas, às segundas o tabgasto mostra quanto você gastou na semana anterior, onde gastou mais e a comparação com a sua média.
+
+> As dicas são de organização e orçamento, não de investimentos.
+
 ## Lançar com poucos cliques
 
 Use os botões **− Novo gasto** e **+ Nova receita** no topo (ou as teclas **G** e **R**). Abre um painel em que quase tudo é clicando:

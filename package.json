@@ -1,0 +1,15 @@
+{
+  "name": "tabgasto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Controle de gastos em formato de planilha",
+  "type": "module",
+  "scripts": {
+    "marca": "node scripts/gerar-marca.mjs",
+    "servir": "python3 -m http.server 5173 --directory www",
+    "publicar": "git subtree push --prefix www origin gh-pages"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

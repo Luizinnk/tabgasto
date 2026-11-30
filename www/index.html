@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TabGasto · Controle de gastos</title>
+  <meta name="description" content="Controle de gastos pessoal em formato de planilha.">
+  <meta name="theme-color" content="#14683F" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E4A2E" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="manifest" href="manifest.webmanifest">
+  <!-- iPhone: app na tela de início -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TabGasto">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/abertura/abertura-1320x2868.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/abertura/abertura-1260x2736.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/abertura/abertura-1206x2622.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/abertura/abertura-1290x2796.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/abertura/abertura-1179x2556.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/abertura/abertura-1284x2778.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/abertura/abertura-1170x2532.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/abertura/abertura-1242x2688.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/abertura/abertura-1125x2436.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/abertura/abertura-828x1792.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/abertura/abertura-750x1334.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="232 232 560 560" aria-hidden="true">
+        <rect x="232" y="232" width="256" height="256" rx="64" fill="#fff"/>
+        <rect x="536" y="232" width="256" height="256" rx="64" fill="#fff"/>
+        <rect x="232" y="536" width="256" height="256" rx="64" fill="#fff"/>
+        <circle cx="664" cy="664" r="128" fill="#D2F56E"/>
+        <circle cx="664" cy="664" r="82" fill="none" stroke="#0D5533" stroke-opacity=".24" stroke-width="18"/>
+      </svg>
+      <span class="wordmark" aria-label="TabGasto">tab<b>gasto</b></span>
+    </div>
+    <div class="year" role="group" aria-label="Ano">
+      <button type="button" class="icon-btn" id="yearPrev" aria-label="Ano anterior">‹</button>
+      <strong id="yearLabel">—</strong>
+      <button type="button" class="icon-btn" id="yearNext" aria-label="Próximo ano">›</button>
+    </div>
+    <div class="spacer"></div>
+    <label class="search">
+      <span class="sr-only">Filtrar lançamentos do mês</span>
+      <input type="search" id="search" placeholder="Filtrar lançamentos…" autocomplete="off">
+    </label>
+    <select id="quickFilter" class="qf" aria-label="Filtrar lançamentos por situação">
+      <option value="">Ver: todos</option>
+      <option value="pend">Ver: pendentes</option>
+      <option value="late">Ver: atrasados</option>
+      <option value="saida">Ver: saídas</option>
+      <option value="entrada">Ver: entradas</option>
+      <option value="fixed">Ver: fixos</option>
+      <option value="parc">Ver: parcelados</option>
+    </select>
+    <button type="button" class="btn" id="btnFixos" data-cmd="fixos"
+            title="Copia para este mês os lançamentos marcados como Fixo no mês anterior">↻ <span id="btnFixosLabel">Repetir fixos</span></button>
+    <button type="button" class="btn bell" id="btnAlerts" data-cmd="alerts" aria-label="Avisos" title="Avisos e notificações">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6l-1.6 2.7A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.7L18 12.6V9a6 6 0 0 0-6-6Z"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/></svg>
+      <span class="bell-label">Avisos</span>
+      <span class="badge" id="alertsBadge" hidden>0</span>
+    </button>
+    <details class="menu" id="fileMenu">
+      <summary class="btn">Arquivo ▾</summary>
+      <div class="menu-list">
+        <button type="button" data-cmd="export-month">Exportar mês (CSV)</button>
+        <button type="button" data-cmd="export-year">Exportar ano (CSV)</button>
+        <button type="button" data-cmd="import-csv">Importar CSV…</button>
+        <hr>
+        <button type="button" data-cmd="backup">Salvar backup (JSON)</button>
+        <button type="button" data-cmd="restore">Restaurar backup…</button>
+        <hr>
+        <button type="button" data-cmd="sample">Carregar exemplo neste mês</button>
+        <button type="button" data-cmd="reset" class="danger">Apagar todos os dados…</button>
+      </div>
+    </details>
+  </header>
+
+  <section class="kpis" aria-label="Resumo do período">
+    <h1 id="periodTitle">—</h1>
+    <div class="quick-actions">
+      <button type="button" class="btn big add-out" data-cmd="add-saida" title="Lançar um gasto (atalho: tecla G)">
+        <span class="sym" aria-hidden="true">−</span> Novo gasto
+      </button>
+      <button type="button" class="btn big add-in" data-cmd="add-entrada" title="Lançar uma receita (atalho: tecla R)">
+        <span class="sym" aria-hidden="true">+</span> Nova receita
+      </button>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <main class="main">
+
+    <!-- Aba de mês: a planilha de lançamentos -->
+    <section class="view view-month" id="view-month">
+      <div class="sheet-col">
+        <div class="fbar">
+          <div class="namebox" id="nameBox" title="Célula selecionada">—</div>
+          <span class="fx" aria-hidden="true">fx</span>
+          <input id="formula" aria-label="Conteúdo da célula selecionada" autocomplete="off" placeholder="Selecione uma célula" readonly>
+        </div>
+        <div class="sheet-wrap">
+          <table class="sheet edit grid" id="grid">
+            <colgroup>
+              <col class="c-rn"><col class="c-date"><col class="c-desc"><col class="c-cat"><col class="c-pay">
+              <col class="c-type"><col class="c-amt"><col class="c-chk"><col class="c-chk"><col class="c-act">
+            </colgroup>
+            <thead>
+              <tr class="letters">
+                <th class="corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th></th>
+              </tr>
+              <tr class="names">
+                <th class="corner">#</th>
+                <th aria-sort="none"><button type="button" class="sort" data-sort="date">Data <span class="arr"></span></button></th>
+                <th aria-sort="none"><button type="button" class="sort" data-sort="desc">Descrição <span class="arr"></span></button></th>
+                <th aria-sort="none"><button type="button" class="sort" data-sort="category">Categoria <span class="arr"></span></button></th>
+                <th aria-sort="none"><button type="button" class="sort" data-sort="payment">Pagamento <span class="arr"></span></button></th>
+                <th aria-sort="none"><button type="button" class="sort" data-sort="type">Tipo <span class="arr"></span></button></th>
+                <th aria-sort="none" class="num"><button type="button" class="sort" data-sort="amount">Valor (R$) <span class="arr"></span></button></th>
+                <th aria-sort="none" class="c"><button type="button" class="sort" data-sort="paid" title="Pago ou recebido">Pago <span class="arr"></span></button></th>
+                <th aria-sort="none" class="c"><button type="button" class="sort" data-sort="fixed" title="Fixo: repete todo mês">Fixo <span class="arr"></span></button></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="empty-hint" id="emptyHint" hidden></div>
+        </div>
+      </div>
+      <aside class="side" aria-label="Análise do mês">
+        <section class="panel">
+          <h2>Gastos por categoria</h2>
+          <div id="catBreakdown"></div>
+        </section>
+        <section class="panel">
+          <h2>Por forma de pagamento</h2>
+          <div id="payBreakdown"></div>
+        </section>
+      </aside>
+    </section>
+
+    <!-- Aba Resumo do ano -->
+    <section class="view view-summary" id="view-summary" hidden>
+      <div class="summary-wrap">
+        <section class="panel">
+          <div class="panel-head">
+            <h2 id="summaryChartTitle">Entradas e saídas por mês</h2>
+            <div class="legend" aria-hidden="true">
+              <span><i class="sw s1"></i>Entradas</span>
+              <span><i class="sw s2"></i>Saídas</span>
+            </div>
+          </div>
+          <div class="chart" id="chart"></div>
+          <p class="hint">Passe o mouse sobre um mês para ver os valores; clique para abrir a aba do mês.</p>
+        </section>
+        <section class="panel">
+          <h2 id="summaryCatTitle">Saídas por categoria</h2>
+          <div class="matrix-wrap">
+            <table class="sheet matrix" id="matrix"></table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Aba Categorias -->
+    <section class="view view-categories" id="view-categories" hidden>
+      <section class="panel cat-wrap">
+        <div class="panel-head">
+          <h2>Categorias e orçamento mensal</h2>
+          <button type="button" class="btn primary" id="addCat">+ Adicionar categoria</button>
+        </div>
+        <div class="matrix-wrap">
+          <table class="sheet edit cats">
+            <colgroup><col class="c-rn"><col><col class="c-budget"><col class="c-spent"><col class="c-status"><col class="c-count"><col class="c-act"></colgroup>
+            <thead>
+              <tr>
+                <th class="corner">#</th>
+                <th>Categoria</th>
+                <th class="num">Orçamento mensal (R$)</th>
+                <th class="num" id="catMonthHead">Gasto no mês</th>
+                <th>Situação</th>
+                <th class="num" title="Lançamentos em todos os meses">Lançamentos</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="catRows"></tbody>
+            <tfoot id="catFoot"></tfoot>
+          </table>
+        </div>
+        <p class="hint">O orçamento vale para todos os meses. Deixe em branco para não acompanhar a categoria. A situação fica “perto do limite” a partir de 80% do orçamento.</p>
+      </section>
+    </section>
+
+  </main>
+
+  <footer class="bottombar">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Abas da planilha"></nav>
+    <div class="status" id="status" aria-live="polite"></div>
+  </footer>
+</div>
+
+<!-- Lançamento rápido: tudo por botões -->
+<dialog class="qa" id="qa" aria-labelledby="qaTitle" data-type="saida">
+  <form id="qaForm" novalidate>
+    <div class="qa-head">
+      <div class="seg" role="radiogroup" aria-label="Tipo de lançamento">
+        <button type="button" class="seg-btn" role="radio" data-type="saida" aria-checked="true">Gasto</button>
+        <button type="button" class="seg-btn" role="radio" data-type="entrada" aria-checked="false">Receita</button>
+      </div>
+      <h2 id="qaTitle" class="sr-only">Novo lançamento</h2>
+      <button type="button" class="icon-btn" data-qa="close" aria-label="Fechar">×</button>
+    </div>
+
+    <div>
+      <label class="qa-amount" id="qaAmountBox">
+        <span aria-hidden="true">R$</span>
+        <input id="qaAmount" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Valor em reais" aria-describedby="qaErr">
+      </label>
+      <p class="qa-err" id="qaErr" hidden></p>
+      <div class="chips amt-chips" aria-label="Somar ao valor">
+        <button type="button" class="chip small" data-amt="1">+1</button>
+        <button type="button" class="chip small" data-amt="5">+5</button>
+        <button type="button" class="chip small" data-amt="10">+10</button>
+        <button type="button" class="chip small" data-amt="20">+20</button>
+        <button type="button" class="chip small" data-amt="50">+50</button>
+        <button type="button" class="chip small" data-amt="100">+100</button>
+        <button type="button" class="chip small dashed" data-qa="clear" aria-label="Zerar valor">Zerar</button>
+      </div>
+    </div>
+
+    <div class="qa-section" id="qaShortcutsWrap">
+      <div class="qa-label">Atalhos <span class="muted">· um clique preenche tudo</span></div>
+      <div class="chips" id="qaShortcuts"></div>
+    </div>
+
+    <div class="qa-section">
+      <div class="qa-label">Categoria</div>
+      <div class="chips" id="qaCats"></div>
+    </div>
+
+    <div class="qa-section">
+      <div class="qa-label">Pagamento</div>
+      <div class="chips" id="qaPays"></div>
+    </div>
+
+    <div class="qa-section" id="qaInstWrap">
+      <div class="qa-label">Parcelas</div>
+      <div class="chips" id="qaInst"></div>
+      <p class="qa-hint" id="qaInstHint"></p>
+    </div>
+
+    <div class="qa-section">
+      <div class="qa-label">Data</div>
+      <div class="chips" id="qaDates">
+        <button type="button" class="chip" data-date="today">Hoje</button>
+        <button type="button" class="chip" data-date="yesterday">Ontem</button>
+        <input type="date" class="qa-date" id="qaDate" aria-label="Outra data">
+      </div>
+    </div>
+
+    <div class="qa-section">
+      <input id="qaDesc" class="qa-desc" list="descList" autocomplete="off" placeholder="Descrição (opcional — se vazio, usa o nome da categoria)" aria-label="Descrição">
+    </div>
+
+    <div class="qa-toggles">
+      <label><input type="checkbox" id="qaPaid" checked> <span id="qaPaidLabel">Já foi pago</span></label>
+      <label><input type="checkbox" id="qaFixed"> Fixo (repete todo mês)</label>
+    </div>
+
+    <p class="qa-ok" id="qaOk" aria-live="polite"></p>
+
+    <div class="qa-foot">
+      <button type="button" class="btn" data-qa="again">Salvar e lançar outro</button>
+      <button type="submit" class="btn primary" id="qaSave">Adicionar gasto</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Central de avisos -->
+<dialog class="drawer" id="alertsDlg" aria-labelledby="alertsTitle">
+  <div class="drawer-head">
+    <h2 id="alertsTitle">Avisos</h2>
+    <button type="button" class="icon-btn" data-al="close" aria-label="Fechar">×</button>
+  </div>
+  <div class="drawer-body">
+    <div id="alertsList"></div>
+
+    <section class="drawer-sec">
+      <h3>🔔 Notificações</h3>
+      <div id="notifStatus"></div>
+      <div class="set-row">
+        <label for="setDueDays">Avisar contas a pagar</label>
+        <select id="setDueDays">
+          <option value="0">só no dia</option>
+          <option value="1">1 dia antes</option>
+          <option value="2">2 dias antes</option>
+          <option value="3">3 dias antes</option>
+          <option value="5">5 dias antes</option>
+          <option value="7">7 dias antes</option>
+        </select>
+      </div>
+      <label class="set-check"><input type="checkbox" id="setBudget"> Avisar quando uma categoria chegar a 80% do orçamento ou estourar</label>
+      <label class="set-check"><input type="checkbox" id="setBackup"> Lembrar de fazer backup a cada 30 dias</label>
+      <p class="hint">As notificações aparecem quando você abre o tabgasto (ou enquanto ele está aberto). Para ser avisado com o app fechado, use também os lembretes no Calendário.</p>
+    </section>
+
+    <section class="drawer-sec">
+      <h3>📅 Lembretes no Calendário</h3>
+      <p>Coloca as contas a pagar (e as fixas, todo mês) no Calendário do celular ou do computador, com alerta às 9h da véspera e do dia. Funciona mesmo com o app fechado.</p>
+      <button type="button" class="btn" data-al="ics">Adicionar ao Calendário</button>
+      <p class="hint">No iPhone, escolha <b>Calendário</b> na folha de compartilhar ou salve em Arquivos e toque no arquivo. Exporte de novo quando lançar contas novas.</p>
+    </section>
+  </div>
+</dialog>
+
+<datalist id="payList"></datalist>
+<datalist id="descList"></datalist>
+<input type="file" id="fileInput" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marca TabGasto</title>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light;
+      --verde: #1A7F4B; --floresta: #0D5533; --verde-claro: #25A565; --lima: #D2F56E;
+      --papel: #F9F9F7; --tinta: #0B0B0B;
+      --bg: #F9F9F7; --surface: #FFFFFF; --ink: #0B0B0B; --ink-2: #52514e; --muted: #898781; --line: #e1e0d9;
+      --marca: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; --bg: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --line: #2c2c2a; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
+    main { max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; }
+    h1, h2, h3 { font-family: var(--marca); letter-spacing: -0.02em; line-height: 1.15; }
+    h2 { font-size: 26px; margin: 64px 0 8px; }
+    h3 { font-size: 16px; margin: 0 0 6px; }
+    p { margin: 0 0 12px; color: var(--ink-2); max-width: 68ch; }
+    .lead { font-size: 18px; color: var(--ink-2); }
+    code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--line); padding: 1px 6px; border-radius: 5px; color: var(--ink); }
+
+    body { overflow-x: hidden; }
+    .hero {
+      margin: 0 calc(50% - 50vw); padding: 72px 24px 64px; color: #fff;
+      background: radial-gradient(120% 140% at 0% 0%, var(--verde-claro), var(--floresta) 70%);
+    }
+    .hero-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+    .hero svg { width: 112px; height: 112px; flex: none; filter: drop-shadow(0 10px 18px rgba(0,0,0,.18)); }
+    .hero h1 { margin: 0; font-size: clamp(48px, 9vw, 88px); font-weight: 800; letter-spacing: -0.045em; }
+    .hero h1 b { color: var(--lima); font-weight: 800; }
+    .hero p { color: rgba(255,255,255,.86); font-size: 20px; margin: 6px 0 0; }
+
+    .grid { display: grid; gap: 16px; }
+    .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .g3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .card .stage { display: flex; align-items: center; justify-content: center; min-height: 190px; padding: 28px; }
+    .card .cap { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 12px; }
+    .card .cap a { color: var(--verde); font-weight: 600; text-decoration: none; }
+    .stage.claro { background: #FFFFFF; }
+    .stage.escuro { background: #111211; }
+    .stage.verde { background: linear-gradient(135deg, var(--verde), var(--floresta)); }
+    .stage img.horiz { width: min(100%, 340px); height: auto; }
+
+    .wm { font-family: var(--marca); font-weight: 800; letter-spacing: -0.04em; font-size: 44px; line-height: 1; }
+    .lockup { display: flex; align-items: center; gap: 14px; }
+    .lockup img { width: 56px; height: 56px; }
+
+    .concept { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
+    .concept svg { width: 100%; height: auto; }
+    @media (max-width: 640px) { .concept { grid-template-columns: 1fr; } .concept svg { max-width: 220px; } }
+
+    .icons { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+    .icons figure { margin: 0; text-align: center; font-size: 12px; color: var(--muted); }
+    .icons img { display: block; border-radius: 22.5%; box-shadow: 0 6px 18px rgba(0,0,0,.18); margin: 0 auto 8px; }
+    .phone {
+      width: 230px; height: 470px; border-radius: 40px; padding: 10px; background: #111; box-shadow: 0 18px 40px rgba(0,0,0,.25);
+    }
+    .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 31px; box-shadow: none; }
+
+    .swatch { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+    .swatch .chip { height: 112px; display: flex; align-items: flex-end; padding: 12px; font: 600 13px var(--ui); }
+    .swatch .info { padding: 12px 14px; }
+    .swatch .info b { display: block; font-family: var(--marca); font-size: 16px; }
+    .swatch .info code { background: none; padding: 0; color: var(--ink-2); }
+    .swatch .info p { font-size: 13px; margin: 6px 0 0; }
+
+    .type { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .type .card { padding: 22px; }
+    .type .sample-marca { font-family: var(--marca); font-weight: 800; font-size: 40px; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 10px; }
+    .type .sample-ui { font-family: var(--ui); font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .type .nums { font: 600 24px var(--ui); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .rule { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .rule .tag { display: inline-block; font: 700 12px var(--ui); padding: 2px 9px; border-radius: 999px; margin-bottom: 10px; }
+    .rule.sim .tag { background: #dcefe4; color: #0d5533; }
+    .rule.nao .tag { background: #fbeaea; color: #a32424; }
+    .rule p { font-size: 14px; margin: 0; }
+
+    .voice { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .voice .card { padding: 18px; }
+    .voice q { display: block; font-family: var(--marca); font-size: 18px; font-weight: 700; quotes: "“" "”"; margin-bottom: 6px; color: var(--ink); }
+    footer { margin-top: 72px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <div class="hero-in">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true">
+        <defs><linearGradient id="hf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25A565"/><stop offset="1" stop-color="#0D5533"/></linearGradient></defs>
+        <rect width="1024" height="1024" rx="228" fill="url(#hf)" stroke="rgba(255,255,255,.25)" stroke-width="8"/>
+        <rect x="232" y="232" width="256" height="256" rx="64" fill="#fff"/><rect x="536" y="232" width="256" height="256" rx="64" fill="#fff"/>
+        <rect x="232" y="536" width="256" height="256" rx="64" fill="#fff"/><circle cx="664" cy="664" r="128" fill="#D2F56E"/>
+        <circle cx="664" cy="664" r="82" fill="none" stroke="#0D5533" stroke-opacity=".24" stroke-width="18"/>
+      </svg>
+      <div>
+        <h1>tab<b>gasto</b></h1>
+        <p>Seu dinheiro, célula por célula.</p>
+      </div>
+    </div>
+  </header>
+
+  <h2>Conceito</h2>
+  <div class="concept">
+    <svg viewBox="200 200 624 624" aria-hidden="true">
+      <rect x="232" y="232" width="256" height="256" rx="64" fill="var(--verde)"/>
+      <rect x="536" y="232" width="256" height="256" rx="64" fill="var(--verde)" opacity=".75"/>
+      <rect x="232" y="536" width="256" height="256" rx="64" fill="var(--verde)" opacity=".55"/>
+      <circle cx="664" cy="664" r="128" fill="#D2F56E" stroke="#0D5533" stroke-opacity=".3" stroke-width="6"/>
+      <circle cx="664" cy="664" r="82" fill="none" stroke="#0D5533" stroke-opacity=".24" stroke-width="18"/>
+    </svg>
+    <div>
+      <p class="lead">O símbolo tem três células de planilha e uma moeda. A moeda ocupa o lugar da quarta célula: é a organização de uma planilha com o dinheiro em destaque.</p>
+      <p>As formas arredondadas e o verde deixam o assunto mais leve, sem a cara de banco. O lima da moeda aparece pouco e só no lugar certo: é o destaque, nunca o fundo.</p>
+    </div>
+  </div>
+
+  <h2>Logo</h2>
+  <p>Use o logo horizontal sempre que houver espaço. O nome é escrito em minúsculas, com “gasto” na cor de destaque.</p>
+  <div class="grid g2">
+    <div class="card">
+      <div class="stage claro"><img class="horiz" src="logo-horizontal.svg" alt="Logo TabGasto em fundo claro"></div>
+      <div class="cap"><span>Fundo claro</span><a href="logo-horizontal.svg" download>SVG</a></div>
+    </div>
+    <div class="card">
+      <div class="stage escuro"><img class="horiz" src="logo-horizontal-escuro.svg" alt="Logo TabGasto em fundo escuro"></div>
+      <div class="cap"><span>Fundo escuro</span><a href="logo-horizontal-escuro.svg" download>SVG</a></div>
+    </div>
+    <div class="card">
+      <div class="stage verde">
+        <div class="lockup">
+          <svg viewBox="232 232 560 560" width="52" height="52" aria-hidden="true">
+            <rect x="232" y="232" width="256" height="256" rx="64" fill="#fff"/><rect x="536" y="232" width="256" height="256" rx="64" fill="#fff"/>
+            <rect x="232" y="536" width="256" height="256" rx="64" fill="#fff"/><circle cx="664" cy="664" r="128" fill="#D2F56E"/>
+            <circle cx="664" cy="664" r="82" fill="none" stroke="#0D5533" stroke-opacity=".24" stroke-width="18"/>
+          </svg>
+          <span class="wm" style="color:#fff">tab<span style="color:var(--lima)">gasto</span></span>
+        </div>
+      </div>
+      <div class="cap"><span>Sobre o verde da marca (barra do app)</span></div>
+    </div>
+    <div class="card">
+      <div class="stage claro" style="color:#0B0B0B">
+        <div class="lockup">
+          <img src="simbolo-mono.svg" alt="" style="width:48px;height:48px">
+          <span class="wm" style="font-size:40px">tabgasto</span>
+        </div>
+      </div>
+      <div class="cap"><span>Uma cor só (impressão, carimbo, marca d'água)</span><a href="simbolo-mono.svg" download>SVG</a></div>
+    </div>
+  </div>
+
+  <h2>Ícone do app</h2>
+  <p>É o mesmo símbolo sobre um degradê verde. O iPhone arredonda os cantos sozinho, por isso o arquivo original é quadrado.</p>
+  <div class="grid g2">
+    <div class="card">
+      <div class="stage" style="min-height:280px">
+        <div class="icons">
+          <figure><img src="icone-app-1024.png" width="120" height="120" alt="Ícone do app TabGasto">App Store / ajustes</figure>
+          <figure><img src="icone-app-1024.png" width="60" height="60" alt="">Tela de início</figure>
+          <figure><img src="icone-app-1024.png" width="40" height="40" alt="">Spotlight</figure>
+          <figure><img src="icone-app-1024.png" width="29" height="29" alt="">Notificação</figure>
+        </div>
+      </div>
+      <div class="cap"><span>Legível do maior ao menor tamanho</span><a href="icone-app-1024.png" download>PNG 1024</a></div>
+    </div>
+    <div class="card">
+      <div class="stage" style="min-height:280px">
+        <div class="phone"><img src="../icons/abertura/abertura-1179x2556.png" alt="Tela de abertura do app no iPhone"></div>
+      </div>
+      <div class="cap"><span>Tela de abertura no iPhone</span></div>
+    </div>
+  </div>
+
+  <h2>Cores</h2>
+  <p>O verde é a base da marca; o lima é o destaque. Os outros tons dão o fundo e o texto.</p>
+  <div class="grid g3">
+    <div class="swatch"><div class="chip" style="background:#1A7F4B;color:#fff">Principal</div>
+      <div class="info"><b>Verde TabGasto</b><code>#1A7F4B</code><p>Botões, abas ativas, links e a palavra “gasto”.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:#0D5533;color:#fff">Fundo</div>
+      <div class="info"><b>Floresta</b><code>#0D5533</code><p>Fundos da marca e o final do degradê.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:#25A565;color:#fff">Degradê</div>
+      <div class="info"><b>Verde claro</b><code>#25A565</code><p>O começo do degradê do ícone.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:#D2F56E;color:#0D5533">Destaque</div>
+      <div class="info"><b>Lima Moeda</b><code>#D2F56E</code><p>Só sobre o verde ou fundos escuros. Nunca como texto em fundo claro.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:#F9F9F7;color:#0B0B0B;border-bottom:1px solid var(--line)">Fundo claro</div>
+      <div class="info"><b>Papel</b><code>#F9F9F7</code><p>O fundo da planilha.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:#0B0B0B;color:#fff">Texto</div>
+      <div class="info"><b>Tinta</b><code>#0B0B0B</code><p>Texto principal e a palavra “tab”.</p></div></div>
+  </div>
+
+  <h2>Tipografia</h2>
+  <div class="type">
+    <div class="card">
+      <div class="sample-marca">tabgasto<br>Resumo de 2026</div>
+      <h3>Marca: SF Pro Rounded, peso 800</h3>
+      <p>Para o nome, títulos e destaques. Fora dos aparelhos Apple, use <b>Nunito</b> (gratuita) no lugar.</p>
+    </div>
+    <div class="card">
+      <div class="sample-ui">Gastos por categoria</div>
+      <div class="nums">R$ 1.234,56 · R$ 89,90</div>
+      <h3 style="margin-top:12px">Interface: fonte do sistema</h3>
+      <p>SF Pro no iPhone e no Mac, Segoe UI no Windows, Roboto no Android. Os valores usam números de largura fixa, para as colunas ficarem alinhadas.</p>
+    </div>
+  </div>
+
+  <h2>Jeito de falar</h2>
+  <p>Direto e amigável, como um amigo organizado: sem “juridiquês” de banco e sem bronca.</p>
+  <div class="voice">
+    <div class="card"><q>Transporte passou R$ 37,80 do orçamento.</q><p>Diz o que aconteceu, com o valor. Não diz “Atenção! Limite excedido!”.</p></div>
+    <div class="card"><q>Gasto de R$ 28,50 adicionado.</q><p>Confirma em poucas palavras e oferece Desfazer.</p></div>
+    <div class="card"><q>Dezembro ainda não tem lançamentos.</q><p>Mostra o próximo passo em vez de uma tela vazia.</p></div>
+  </div>
+
+  <h2>Uso do logo</h2>
+  <div class="rules">
+    <div class="rule sim"><span class="tag">Faça</span><p>Deixe ao redor do logo um espaço livre de pelo menos meia célula do símbolo.</p></div>
+    <div class="rule sim"><span class="tag">Faça</span><p>Use o símbolo com no mínimo 16 px e o logo horizontal com no mínimo 96 px de largura.</p></div>
+    <div class="rule nao"><span class="tag">Não faça</span><p>Não troque a cor da moeda, não gire o símbolo e não mude a ordem das células.</p></div>
+    <div class="rule nao"><span class="tag">Não faça</span><p>Não use o lima como texto ou fundo de áreas grandes: ele é só o destaque.</p></div>
+  </div>
+
+  <footer>Arquivos em <code>www/marca/</code>. Para gerar tudo de novo a partir do código: <code>npm install</code> e depois <code>npm run marca</code>.</footer>
+</main>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* TabGasto — service worker: deixa o app abrir sem internet depois da primeira visita.
    Estratégia "rede primeiro": quando há internet, sempre pega a versão nova;
    sem internet, usa a cópia guardada. Os dados do usuário não passam por aqui. */
-const CACHE = 'tabgasto-v2';
+const CACHE = 'tabgasto-v3';
 const ARQUIVOS = [
   './',
   './index.html',
